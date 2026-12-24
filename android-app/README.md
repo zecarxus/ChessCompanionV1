@@ -1,27 +1,24 @@
-# ChessCompanion Android shell
+# ChessCompanion Android test port
 
-This is an additive Android project under `android-app/`. It does not alter the browser-extension source, manifests, package scripts, or existing build workflow.
+This is an isolated Android experiment. It is based on `android-port-scaffold`; the desktop extension files, manifests, package scripts, and desktop build workflow are retained unchanged.
 
-## Included in this first scaffold
-- Native Android Activity with a local WebView capability check.
-- WebAssembly compile and Web Worker API detection in Android System WebView.
-- Explicit, user-granted Android floating-window permission.
-- A draggable, dismissible-by-stopping floating panel.
-- No website navigation, page scraping, game-state extraction, remote script loading, engine startup, or live-game move recommendations.
+## Android features in this test build
+- Native Android workspace with a mobile-friendly layout.
+- Manual FEN input, structural validation, and clipboard copy.
+- Manual PGN input and clipboard copy.
+- Open a manually supplied FEN in Lichess analysis in the user's browser.
+- Floating overlay permission flow and draggable overlay shell.
+- Local persistence of the last entered FEN and PGN.
+- Android WebView/WASM/Worker compatibility probe retained from the scaffold.
 
-## Architecture findings from the existing extension
-The desktop project injects its panel from `src/popup.ts`, reads the host page in `src/content.ts`, starts a Worker in `src/engine.ts`, and relies on extension messaging in `src/background.ts`. Android WebView does not provide the Chrome extension APIs or content-script lifecycle. This scaffold isolates the Android host and tests WebView runtime support without rewriting those files.
+## Preserved PC project
+The complete original `src/` tree and browser-extension manifests remain present in this branch as reference source. They have not been rewritten or removed. Some desktop-specific behavior relies on browser extension APIs and a chess.com page content script, neither of which Android WebView provides directly.
+
+## Deliberate Android scope
+This Android test app does not inspect live chess websites, extract active game state, or display engine move recommendations during online games. It offers manual position/game study and platform compatibility testing instead. The original desktop source remains available for the owner's separate work.
 
 ## Build
-Open this directory as an Android Gradle project in Android Studio, or run:
-`gradle --no-daemon assembleDebug`
+GitHub Actions builds a debug APK when this branch is updated. Open `android-app/` as an Android Gradle project or run `gradle --no-daemon assembleDebug` from that directory.
 
-The GitHub Actions workflow at `.github/workflows/android-app.yml` builds a debug APK and uploads it as an artifact.
-
-## Next engineering steps
-1. Run the WebView capability check on target Android devices.
-2. Port the panel's visual layout and settings storage to native Android UI.
-3. Evaluate WASM worker packaging and memory/thread constraints using a benign test module.
-4. Keep Android-specific code isolated from the browser extension until a reviewed integration boundary is established.
-
-The floating panel is currently a draggable shell, not an engine control panel.
+## Branch safety
+Work is isolated on `android-port-test`, created from `android-port-scaffold`. Nothing is merged into `master`. The test branch can be deleted after evaluation; the scaffold and original branch remain separate.

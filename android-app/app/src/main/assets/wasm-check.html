@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebAssembly compatibility</title>
+<style>
+body{font:16px system-ui;background:#10151d;color:#e7edf5;padding:18px}
+.card{background:#202b3a;border-radius:12px;padding:14px;margin-top:12px}
+.ok{color:#8ee0ad}.warn{color:#ffd27a}
+</style></head>
+<body>
+<h3>Runtime compatibility</h3>
+<div class="card" id="result">Testing WebAssembly and Web Workers…</div>
+<script>
+(async()=>{
+ const wasm=typeof WebAssembly==="object";
+ let worker=typeof Worker==="function";
+ let wasmCompile=false;
+ if(wasm){try{await WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0]));wasmCompile=true}catch(e){}}
+ const text="WebView: "+navigator.userAgent+"\nWebAssembly API: "+wasm+
+ "\nWASM compile test: "+wasmCompile+"\nWeb Worker API: "+worker+
+ "\n\nThis is a capability check only; no chess site is opened and no engine is started.";
+ document.getElementById("result").textContent=text;
+ if(window.AndroidBridge) AndroidBridge.report(text);
+})();
+</script>
+</body></html>

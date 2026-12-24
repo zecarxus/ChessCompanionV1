@@ -1,7 +1,7 @@
 name: Android app build
 on:
   push:
-    branches: [android-port-scaffold]
+    branches: [android-port-scaffold, android-port-test]
     paths:
       - 'android-app/**'
       - '.github/workflows/android-app.yml'
@@ -24,6 +24,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: chesscompanion-android-debug
+          name: chesscompanion-android-test
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
